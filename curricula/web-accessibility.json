@@ -1,0 +1,53 @@
+{
+  "name": "Foundations of Web Accessibility",
+  "description": "Learn to build websites that work for everyone. This path covers the principles behind accessibility, practical techniques for common components, and how to test your work with real tools.",
+  "estimatedWeeks": 4,
+  "steps": [
+    {
+      "title": "Why accessibility matters",
+      "description": "Understand who benefits, the legal and ethical context, and the framework that guides the field.",
+      "substeps": [
+        { "title": "Read an overview of disabilities and assistive tech", "type": "research" },
+        { "title": "Skim the POUR principles of WCAG", "type": "research" },
+        { "title": "Note one barrier you have seen on a real site", "type": "work" }
+      ]
+    },
+    {
+      "title": "Semantic HTML and structure",
+      "description": "Most accessibility comes free when markup is meaningful. Get the foundations right.",
+      "substeps": [
+        { "title": "Use headings, lists, and landmarks correctly", "type": "work" },
+        { "title": "Write labels and alt text that convey purpose", "type": "work" },
+        { "title": "Audit a page's structure with the document outline", "type": "verification" }
+      ]
+    },
+    {
+      "title": "Keyboard and focus",
+      "description": "Many users never touch a mouse. Make every interaction reachable and visible.",
+      "substeps": [
+        { "title": "Navigate a page using only the keyboard", "type": "work" },
+        { "title": "Ensure visible focus styles on all controls", "type": "work" },
+        { "title": "Manage focus for dialogs and menus", "type": "work" },
+        { "title": "Decide where focus should move after an action", "type": "decision" }
+      ]
+    },
+    {
+      "title": "Color, contrast, and motion",
+      "description": "Design choices that affect readability and comfort.",
+      "substeps": [
+        { "title": "Check text contrast against the AA threshold", "type": "verification" },
+        { "title": "Avoid conveying meaning with color alone", "type": "work" },
+        { "title": "Respect reduced-motion preferences", "type": "work" }
+      ]
+    },
+    {
+      "title": "Test like a user",
+      "description": "Validate your work with automated and manual checks.",
+      "substeps": [
+        { "title": "Run an automated audit and triage the results", "type": "work" },
+        { "title": "Try the page with a screen reader", "type": "work" },
+        { "title": "Confirm the fixes resolve the reported issues", "type": "verification" }
+      ]
+    }
+  ]
+}

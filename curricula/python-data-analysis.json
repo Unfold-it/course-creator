@@ -1,0 +1,64 @@
+{
+  "name": "Python for Data Analysis",
+  "description": "A hands-on path from Python basics to analyzing real datasets. You will set up a working environment, learn the core data libraries, and finish by producing a small analysis with charts and conclusions.",
+  "estimatedWeeks": 6,
+  "steps": [
+    {
+      "title": "Set up your Python environment",
+      "description": "Get a reliable, repeatable workspace so the rest of the course runs smoothly.",
+      "substeps": [
+        { "title": "Install Python and a package manager", "type": "work" },
+        { "title": "Create and activate a virtual environment", "type": "work" },
+        { "title": "Install and open Jupyter or a notebook editor", "type": "work" },
+        { "title": "Confirm imports work with a hello-world notebook", "type": "verification" }
+      ]
+    },
+    {
+      "title": "Python essentials for analysis",
+      "description": "Refresh the language features you will lean on the most: data types, collections, loops, and functions.",
+      "substeps": [
+        { "title": "Review numbers, strings, lists, and dictionaries", "type": "research" },
+        { "title": "Write small functions and use list comprehensions", "type": "work" },
+        { "title": "Practice reading and slicing data structures", "type": "work" }
+      ]
+    },
+    {
+      "title": "Working with data using pandas",
+      "description": "Load, inspect, and reshape tabular data with the library at the center of Python data work.",
+      "substeps": [
+        { "title": "Load a CSV into a DataFrame and inspect it", "type": "work" },
+        { "title": "Select, filter, and sort rows and columns", "type": "work" },
+        { "title": "Group and aggregate to summarize the data", "type": "work" },
+        { "title": "Verify your summaries against a known total", "type": "verification" }
+      ]
+    },
+    {
+      "title": "Cleaning messy data",
+      "description": "Real datasets are imperfect. Learn the common cleanup moves that make analysis trustworthy.",
+      "substeps": [
+        { "title": "Handle missing values and duplicates", "type": "work" },
+        { "title": "Fix data types and parse dates", "type": "work" },
+        { "title": "Decide which rows to keep, drop, or impute", "type": "decision" }
+      ]
+    },
+    {
+      "title": "Visualizing your findings",
+      "description": "Turn numbers into charts that communicate clearly.",
+      "substeps": [
+        { "title": "Plot distributions and trends with matplotlib", "type": "work" },
+        { "title": "Choose the right chart for each question", "type": "decision" },
+        { "title": "Label axes and titles for a readable result", "type": "work" }
+      ]
+    },
+    {
+      "title": "Ship a mini analysis",
+      "description": "Bring it together on a dataset you care about and write up what you found.",
+      "substeps": [
+        { "title": "Pick a small public dataset and a question", "type": "decision" },
+        { "title": "Clean, analyze, and chart the answer", "type": "work" },
+        { "title": "Write three findings and one caveat", "type": "work" },
+        { "title": "Review whether the conclusion is supported by the data", "type": "verification" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Introduction to Personal Finance",
+  "description": "A practical starter course for taking control of your money. Build a budget, handle debt, start saving and investing, and protect yourself against surprises, all at a beginner-friendly pace.",
+  "estimatedWeeks": 5,
+  "steps": [
+    {
+      "title": "Know your numbers",
+      "description": "You cannot manage what you have not measured. Get a clear picture of money in and money out.",
+      "substeps": [
+        { "title": "List your income sources and amounts", "type": "work" },
+        { "title": "Track one month of spending by category", "type": "work" },
+        { "title": "Calculate your monthly surplus or shortfall", "type": "verification" }
+      ]
+    },
+    {
+      "title": "Build a budget that sticks",
+      "description": "Choose a simple system you will actually follow.",
+      "substeps": [
+        { "title": "Compare a few budgeting methods", "type": "research" },
+        { "title": "Pick a method that fits your habits", "type": "decision" },
+        { "title": "Set category targets for next month", "type": "work" }
+      ]
+    },
+    {
+      "title": "Emergency fund and debt",
+      "description": "Create a safety buffer and a plan for any high-interest debt.",
+      "substeps": [
+        { "title": "Set a starter emergency-fund goal", "type": "work" },
+        { "title": "List debts with balances and interest rates", "type": "work" },
+        { "title": "Choose a payoff order and stick to it", "type": "decision" }
+      ]
+    },
+    {
+      "title": "Saving and investing basics",
+      "description": "Understand the core ideas before putting money to work.",
+      "substeps": [
+        { "title": "Learn the difference between saving and investing", "type": "research" },
+        { "title": "Understand risk, diversification, and time horizon", "type": "research" },
+        { "title": "Open or review a retirement or brokerage account", "type": "work" }
+      ]
+    },
+    {
+      "title": "Protect and review",
+      "description": "Guard against setbacks and build a habit of checking in.",
+      "substeps": [
+        { "title": "Review insurance and basic protections", "type": "research" },
+        { "title": "Set a recurring monthly money review", "type": "work" },
+        { "title": "Confirm your plan still matches your goals", "type": "verification" }
+      ]
+    }
+  ]
+}
