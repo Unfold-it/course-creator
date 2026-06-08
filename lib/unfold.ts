@@ -80,6 +80,9 @@ export function unfoldClient(apiKey: string) {
           priority: p.priority ?? "medium",
           autoRespond: false,
           category: "learning",
+          // Ask the planner to emit curated public learning links per step;
+          // the backend persists them as resources surfaced on goal status.
+          suggestResources: true,
           claimExpiresInDays: 30,
           metadata: p.metadata,
           requestId: p.requestId,

@@ -3,9 +3,27 @@
 // are translated into this model in lib/mapping.ts and never leak in here.
 import { newId } from "./ids";
 
-export const COURSE_SCHEMA_VERSION = 1 as const;
+// v2: lessons gained an optional `resources` array (curated public learning
+// links sourced from UnfoldIt). fromJSON migrates v1 -> v2 transparently
+// (a v1 lesson simply has no resources).
+export const COURSE_SCHEMA_VERSION = 2 as const;
 
 export type LessonType = "research" | "work" | "decision" | "verification";
+
+export type ResourceKind = "video" | "article" | "doc" | "other";
+
+// A curated public learning resource (video, article, doc) attached to a
+// lesson. `completed` is where MVP progress-tracking later hangs.
+export interface Resource {
+  id: string;
+  title: string;
+  url: string;
+  kind?: ResourceKind;
+  source?: string;        // youtube | github | generic | ...
+  thumbnail?: string;
+  note?: string;          // short "why this helps" blurb
+  completed?: boolean;
+}
 
 // Enrichment metadata carried over from UnfoldIt (or future sources). It is
 // preserved on export even when the v1 UI does not render it, so nothing is
@@ -26,6 +44,7 @@ export interface Lesson {
   title: string;
   description?: string;
   type?: LessonType;
+  resources?: Resource[];
   meta?: EnrichmentMeta;
 }
 
@@ -60,7 +79,14 @@ export interface Course {
 // ---- Factories -------------------------------------------------------------
 
 export function newLesson(partial: Partial<Lesson> = {}): Lesson {
-  return { id: partial.id ?? newId(), title: partial.title ?? "", description: partial.description, type: partial.type, meta: partial.meta };
+  return {
+    id: partial.id ?? newId(),
+    title: partial.title ?? "",
+    description: partial.description,
+    type: partial.type,
+    resources: partial.resources,
+    meta: partial.meta,
+  };
 }
 
 export function newModule(partial: Partial<Module> = {}): Module {

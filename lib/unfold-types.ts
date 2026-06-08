@@ -2,6 +2,22 @@
 // the internal Course model on purpose: nothing here is imported by lib/course.ts.
 // Translation between these and the Course model lives only in lib/mapping.ts.
 
+// A curated learning resource attached to a step (ExtResource on the API).
+export interface UnfoldResource {
+  id: string;
+  title: string;
+  url?: string | null;
+  resourceType?: string | null;   // video | article | doc | design | code | other
+  source?: string | null;         // youtube | github | generic | ...
+  thumbnail?: string | null;
+  faviconUrl?: string | null;
+  isCompleted?: boolean;
+  addedBy?: string;               // user | ai
+  providerSource?: string | null; // planner | web_search | ...
+  publishedAt?: string | null;
+  note?: string | null;
+}
+
 export interface UnfoldStep {
   id: string;
   title: string;
@@ -17,6 +33,8 @@ export interface UnfoldStep {
   substepCount?: number;
   // GET /goals/{id} may inline substeps; tolerate either presence or absence.
   substeps?: UnfoldStep[] | null;
+  // Curated learning resources attached to this step.
+  resources?: UnfoldResource[] | null;
 }
 
 export interface UnfoldGoalStatus {

@@ -1,8 +1,9 @@
 "use client";
 
-import { Lesson, LessonType } from "@/lib/course";
+import { Lesson, LessonType, Resource } from "@/lib/course";
 import { TextInput } from "@/components/ui";
 import { IconButton } from "./IconButton";
+import { ResourceList } from "./ResourceList";
 
 const TYPES: { value: LessonType | ""; label: string }[] = [
   { value: "", label: "No type" },
@@ -56,6 +57,10 @@ export function LessonRow({
         onChange={(e) => onChange({ description: e.target.value })}
         placeholder="Optional detail"
         className="mt-2"
+      />
+      <ResourceList
+        resources={lesson.resources ?? []}
+        onChange={(resources: Resource[]) => onChange({ resources: resources.length ? resources : undefined })}
       />
     </div>
   );

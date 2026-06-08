@@ -34,12 +34,40 @@ export function GenerateFlow() {
     let active = true;
     (async () => {
       try {
-        const res = await fetch(`/api/goals/${goalId}`, { cache: "no-store" });
-        if (!res.ok) {
-          if (res.status === 401) return router.push("/settings");
-          throw new Error("Could not load the generated course.");
+        const fetchGoal = async (): Promise<UnfoldGoalStatus> => {
+          const res = await fetch(`/api/goals/${goalId}`, { cache: "no-store" });
+          if (!res.ok) {
+            if (res.status === 401) {
+              router.push("/settings");
+              throw new Error("unauthorized");
+            }
+            throw new Error("Could not load the generated course.");
+          }
+          return (await res.json()) as UnfoldGoalStatus;
+        };
+        const stepCount = (g: UnfoldGoalStatus) => g.steps?.length ?? 0;
+        const resourceCount = (g: UnfoldGoalStatus) =>
+          (g.steps ?? []).reduce((n, s) => n + (s.resources?.length ?? 0), 0);
+
+        // The backend reports planGenerationStatus=completed as soon as the plan
+        // row exists, but two things land slightly after: the Step rows sync
+        // (~0.5s) and the AI-suggested resources persist (~0.5s). Since we map
+        // only once here, a single fetch in either window would save an empty or
+        // resourceless course. Refetch a few times while the plan looks
+        // incomplete (no steps, or steps but no resources yet). Bounded +
+        // tolerant: if they genuinely never arrive we map what we have rather
+        // than blocking the handoff.
+        let goal = await fetchGoal();
+        for (
+          let i = 0;
+          i < 3 && active && (stepCount(goal) === 0 || resourceCount(goal) === 0);
+          i++
+        ) {
+          await new Promise((r) => setTimeout(r, 1500));
+          if (!active) return;
+          goal = await fetchGoal();
         }
-        const goal = (await res.json()) as UnfoldGoalStatus;
+        if (!active) return;
         const course = goalToCourse(goal, {
           now: Date.now(),
           generatedFrom: "generate",
@@ -50,7 +78,9 @@ export function GenerateFlow() {
         saveDraft(course);
         router.push("/editor");
       } catch (e) {
-        if (active) {
+        // "unauthorized" is the sentinel from fetchGoal after it already
+        // redirected to /settings -- don't flash an error in that case.
+        if (active && (e as Error).message !== "unauthorized") {
           setError((e as Error).message);
           setPhase("review");
         }
