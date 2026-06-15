@@ -9,14 +9,15 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Matches the UnfoldIt webapp palette (dark "clay" surfaces + honey-gold accent).
         surface: {
-          DEFAULT: "#13161F",
-          raised: "#181C28",
-          border: "#1E2330",
+          DEFAULT: "#17151C", // panel
+          raised: "#211F2B", // inputs / raised panels (slightly lifted)
+          border: "#2A2838",
         },
         brand: {
-          DEFAULT: "#7C6CF6",
-          soft: "#A99BFF",
+          DEFAULT: "#E8B850", // honey gold — UnfoldIt's signature accent
+          soft: "#F0CD7A",
         },
       },
       animation: {

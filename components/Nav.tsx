@@ -21,13 +21,15 @@ export function Nav() {
           <LogoMark />
           Course Creator
         </Link>
-        <nav className="flex items-center gap-1">
+        <nav className="flex items-center gap-1 rounded-xl bg-black/20 p-1">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
-                isActive(l.href) ? "bg-surface-raised text-slate-100" : "text-slate-400 hover:text-slate-200"
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                isActive(l.href)
+                  ? "bg-gradient-to-br from-brand/25 to-brand/10 text-brand"
+                  : "text-slate-400 hover:bg-surface-raised hover:text-slate-200"
               }`}
             >
               {l.label}
@@ -43,9 +45,9 @@ export function Nav() {
 function LogoMark() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13H6.5A2.5 2.5 0 0 0 4 19.5v-13Z" stroke="#7C6CF6" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20" stroke="#A99BFF" strokeWidth="1.6" />
-      <path d="M9 9h7M9 12h5" stroke="#7C6CF6" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13H6.5A2.5 2.5 0 0 0 4 19.5v-13Z" stroke="#E8B850" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20" stroke="#F0CD7A" strokeWidth="1.6" />
+      <path d="M9 9h7M9 12h5" stroke="#E8B850" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
