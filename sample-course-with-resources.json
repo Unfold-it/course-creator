@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "id": "fixture-docker-001",
+  "title": "Learn Docker for Backend Developers",
+  "description": "A hands-on path to containerizing and shipping backend services with Docker.",
+  "level": "Intermediate",
+  "duration": "~6 hours",
+  "modules": [
+    {
+      "id": "mod-1",
+      "title": "Learning path",
+      "lessons": [
+        {
+          "id": "les-1",
+          "title": "Install Docker and run hello-world",
+          "description": "Install Docker Desktop and verify the daemon by running the hello-world image.",
+          "type": "work",
+          "resources": [
+            {
+              "id": "res-1",
+              "title": "Get Docker (official install docs)",
+              "url": "https://docs.docker.com/get-docker/",
+              "kind": "doc",
+              "source": "generic",
+              "note": "Official, OS-specific install instructions."
+            }
+          ]
+        },
+        {
+          "id": "les-2",
+          "title": "Write a basic Node.js Dockerfile",
+          "description": "Author a Dockerfile that installs deps and starts the app.",
+          "type": "work",
+          "resources": [
+            {
+              "id": "res-2",
+              "title": "Dockerizing a Node.js web app",
+              "url": "https://nodejs.org/en/docs/guides/nodejs-docker-webapp",
+              "kind": "doc",
+              "source": "generic",
+              "note": "The official Node.js guide to writing a Dockerfile."
+            },
+            {
+              "id": "res-3",
+              "title": "Docker Multi-Stage Builds Explained",
+              "url": "https://www.youtube.com/watch?v=wGz_cIQ8vIQ",
+              "kind": "video",
+              "source": "youtube",
+              "thumbnail": "https://img.youtube.com/vi/wGz_cIQ8vIQ/hqdefault.jpg",
+              "note": "Visual walkthrough of multi-stage builds for smaller images.",
+              "completed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod-2",
+      "title": "Ship it",
+      "lessons": [
+        {
+          "id": "les-3",
+          "title": "Push an image to a registry with GitHub Actions",
+          "description": "Automate build + push to a container registry on every merge.",
+          "type": "work",
+          "resources": [
+            {
+              "id": "res-4",
+              "title": "amazon-ecr-login GitHub Action",
+              "url": "https://github.com/aws-actions/amazon-ecr-login",
+              "kind": "other",
+              "source": "github",
+              "note": "Official Action to authenticate and push to Amazon ECR."
+            },
+            {
+              "id": "res-5",
+              "title": "Best practices for writing Dockerfiles",
+              "url": "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/",
+              "kind": "article",
+              "source": "generic"
+            }
+          ]
+        },
+        {
+          "id": "les-4",
+          "title": "Clean up local Docker resources",
+          "description": "Reclaim disk with docker system prune. (Intentionally has no resources — to verify lessons render fine without any.)",
+          "type": "verification"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generatedFrom": "generate",
+    "createdAt": 1780000000000,
+    "updatedAt": 1780000000000
+  }
+}
